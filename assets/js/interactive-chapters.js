@@ -385,6 +385,7 @@
       root.setAttribute('data-mounted', 'true');
       if (root.getAttribute('data-lab') === 'ch01-measurement-loop') renderChapterOne(root);
       if (root.getAttribute('data-lab') === 'ch02-data-clinic') renderChapterTwo(root);
+      if (root.getAttribute('data-lab') === 'ch05-extraction-design' && window.IAC_CH05) window.IAC_CH05.render(root);
     });
   }
 

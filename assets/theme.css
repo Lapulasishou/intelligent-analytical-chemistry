@@ -619,3 +619,49 @@ body {
   .markdown-section p.python-workbook-caption { padding-left: 1rem; padding-right: 1rem; }
   .markdown-section .python-workbook-frame { min-height: 580px; }
 }
+
+/* 第5章原创互动：微萃取温时设计。沿用上面的 .interactive-lab / .lab-shell 视觉语言。 */
+.extract-stage.is-locked .lab-stage-content { opacity: .58; }
+.extract-stage.is-locked .lab-stage-content h4 { color: #526f80 !important; }
+.extract-evidence { margin-top: .9rem; padding: .8rem .85rem; border: 1px solid #d3e4ed; border-radius: 12px; background: #f8fcfe; }
+.extract-svg { display: block; width: 100%; max-width: 650px; height: auto; margin: 0 auto; }
+.extract-grid { stroke: #dceaf0; stroke-width: 1; stroke-dasharray: 3 4; }
+.extract-axis-line { stroke: #86aaba; stroke-width: 1.4; }
+.extract-axis { fill: #537488; font: 12px system-ui, "Microsoft YaHei", sans-serif; }
+.extract-axis-title { fill: #315d73; font: 700 12px system-ui, "Microsoft YaHei", sans-serif; }
+.extract-line-teal { fill: none; stroke: #0b7a75; stroke-width: 3.4; stroke-linecap: round; }
+.extract-line-orange { fill: none; stroke: #b5522f; stroke-width: 3.4; stroke-linecap: round; }
+.extract-dash { stroke-dasharray: 9 6; }
+.extract-point-label { fill: #183246; font: 800 13px system-ui, "Microsoft YaHei", sans-serif; }
+.extract-legend text { fill: #537488; font: 700 11px system-ui, "Microsoft YaHei", sans-serif; }
+.extract-fact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin-top: .55rem; }
+.extract-fact { padding: .55rem .65rem; border: 1px solid #d4e4eb; border-left: 4px solid #168888; border-radius: 8px; background: #fff; }
+.extract-fact small { display: block; color: #557488; font-size: .72rem; font-weight: 750; letter-spacing: .015em; }
+.extract-fact strong { display: block; margin-top: .14rem; color: #123b54; font-size: .87rem; line-height: 1.45; }
+.extract-fact span { display: block; margin-top: .08rem; color: #527080; font-size: .75rem; line-height: 1.5; }
+.extract-fact--warm { border-left-color: #bb5a30; background: #fffbf7; }
+.extract-fact--violet { border-left-color: #7357a3; background: #fcfaff; }
+.extract-table-wrap { margin-top: .72rem; overflow-x: auto; border: 1px solid #d7e5ed; border-radius: 9px; background: #fff; }
+.markdown-section .extract-table { display: table; width: 100%; margin: 0 !important; border-collapse: collapse; font-size: .8rem; }
+.markdown-section .extract-table caption { padding: .55rem .72rem .35rem; color: #285d76; font-size: .79rem; font-weight: 750; text-align: left; }
+.markdown-section .extract-table th { padding: .38rem .48rem; border: 0; border-bottom: 1px solid #c8dce7; background: #eaf5f9; color: #24576c; font-size: .76rem; white-space: nowrap; }
+.markdown-section .extract-table td { padding: .36rem .48rem; border: 0; border-bottom: 1px solid #e1ebef; color: #254b60; text-align: center; white-space: nowrap; }
+.markdown-section .extract-table tr:last-child td { border-bottom: 0; }
+.extract-result { margin-top: .9rem; padding: .82rem .9rem; border: 1px solid #cbe1dd; border-radius: 12px; background: #f7fcfa; }
+.extract-result > p:not(.lab-eyebrow) { margin: .45rem 0; color: #28566b; font-size: .86rem; line-height: 1.65; }
+.extract-equation { margin: .35rem 0 .55rem; padding: .62rem .72rem; overflow-x: auto; border: 1px solid #c9dfe8; border-radius: 8px; background: #eaf6fb; color: #0b4d70; font-size: clamp(.9rem, 2.2vw, 1.12rem); font-weight: 800; white-space: nowrap; }
+.extract-result code { padding: .08rem .26rem; border-radius: 4px; background: #e5f1f5; color: #155c78; }
+.extract-caution { margin-top: .7rem !important; padding: .58rem .68rem; border-left: 4px solid #c66a35; border-radius: 0 7px 7px 0; background: #fff6ee; color: #75451f !important; }
+.extract-caution strong { color: #8a4b1e; }
+.extract-export { min-height: 1.2em; margin: .18rem 0 .25rem; color: #24614d; font-size: .8rem; }
+.lab-transfer.extract-summary { margin-bottom: .3rem; }
+@media (max-width: 768px) {
+  .extract-evidence { padding: .6rem; }
+  .extract-fact-grid { grid-template-columns: 1fr; }
+  .extract-result { padding: .68rem; }
+  .extract-equation { font-size: .86rem; white-space: normal; }
+  .extract-svg .extract-legend text { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .extract-shell * { transition: none !important; }
+}

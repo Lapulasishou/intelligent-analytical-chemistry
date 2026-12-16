@@ -39,7 +39,7 @@
 
 ### ch05
 
-第5章相关课件将归入编号 04–05。
+第5章与第4章共用已归档课件 04–05（机器学习）。<a href="./resources/annual/2026-2027/ppt/4-5Machine-Learning.pdf" target="_blank" rel="noopener">打开现有课程 PDF</a>。该课件是课程讲授材料，不等同于本章新增的 G05 微萃取互动案例；本组另用原创数值脚本与浏览器实验复现。
 
 ### ch06
 

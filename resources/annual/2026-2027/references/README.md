@@ -36,6 +36,9 @@
 1. Box, G. E. P.; Wilson, K. B. [On the Experimental Attainment of Optimum Conditions](https://doi.org/10.1111/j.2517-6161.1951.tb00067.x). *Journal of the Royal Statistical Society: Series B* **13**, 1–38 (1951).
    - 用途：响应面与多因素实验设计的经典起点；用于说明实验设计不是逐一控制变量，而是主动刻画因素间的联合作用。
 
+2. Slautin, B. N.; Liu, Y.; Dec, J.; Shvartsman, V. V.; Lupascu, D. C.; Ziatdinov, M. A.; Kalinin, S. V. [Measurements with noise: Bayesian optimization for co-optimizing noise and property discovery in automated experiments](https://doi.org/10.1039/D4DD00391H). *Digital Discovery* **4**, 1066–1074 (2025). [OpenAlex 记录](https://api.openalex.org/works/https://doi.org/10.1039/D4DD00391H)；开放获取预印本：[arXiv:2410.02717](https://arxiv.org/abs/2410.02717)。
+   - 用途：5.6 与 5.8 年度前沿卡。把测量时长作为额外输入，同时优化目标性质与测量噪声/时长；总结了两类采集策略，并用模拟与真实 PFM 实验验证。证据来自材料显微实验，不能直接外推到水样萃取或拉曼定量。
+
 <a id="ch06"></a>
 ## 第6章 分子表征与结构—性质关系
 
