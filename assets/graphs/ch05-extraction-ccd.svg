@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
-  <title id="title">中心点为什么会偏离角点平面：温度与时间的微萃取析因设计</title>
-  <desc id="desc">四个角点中，10分钟时升温使回收率从45升到57，30分钟时升温使回收率从75降到61；平均温度效应为负1，但条件效应方向相反，交互系数为负6.5。中心三次为68、69、70，均值69，比角点平面在中心的预测59.5高9.5。七条记录可估计交互和弯曲之和，但两个平方项尚不能分开；补四个轴点后可估计完整二次曲面。</desc>
+  <title id="title">中心点为什么会偏离四角模型：温度与时间的微萃取析因设计</title>
+  <desc id="desc">四个角点中，10分钟时升温使回收率从45升到57，30分钟时升温使回收率从75降到61；平均温度效应为负1，但条件效应方向相反，交互系数为负6.5。中心三次为68、69、70，均值69，比四角模型在中心的预测59.5高9.5个百分点。七条记录可估计交互和弯曲之和，但两个平方项尚不能分开；补四个轴点后可估计完整二次曲面。</desc>
   <defs>
     <style>
       .sans{font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif}
@@ -23,7 +23,7 @@
   <rect width="1200" height="760" fill="#fff"/>
   <rect x="46" y="33" width="280" height="32" rx="16" fill="#e6f3ef"/>
   <text class="sans eyebrow" x="62" y="55">第5章 · 析因设计与响应面</text>
-  <text class="sans title" x="46" y="112">中心点为什么会偏离角点平面？</text>
+  <text class="sans title" x="46" y="112">中心均值为什么偏离四角模型的预测？</text>
   <text class="sans subtitle" x="48" y="148">2×2 全析因 + 中心重复：先看交互，再检验弯曲</text>
   <text class="sans small" x="1154" y="57" text-anchor="end">合成教学数据 · HS-SPME–GC-FID</text>
 
@@ -72,11 +72,11 @@
   <text class="sans value" x="655" y="439" fill="#9f4828">61</text>
   <text class="sans foot" x="72" y="677" font-size="14.7" fill="#315468">条件温度效应：<tspan font-weight="800" fill="#0b6d69">t=10 min 时 +12</tspan>，<tspan font-weight="800" fill="#a34b2b">t=30 min 时 −14</tspan>；交互系数 (−14−12)/4=−6.5</text>
 
-  <!-- Right: center repeat vs corner plane prediction and identifiability -->
+  <!-- Right: center repeat vs bilinear model prediction and identifiability -->
   <rect x="718" y="180" width="438" height="520" rx="20" fill="#fffaf6" stroke="#efd9ca" stroke-width="1.6"/>
   <text class="sans panel-title warm-title" x="746" y="220">② 中心重复：把弯曲读成差值</text>
-  <text class="sans small" x="746" y="247">角点平面用四个角点拟合；三次中心同在 (55,20)。</text>
-  <text class="sans small" x="763" y="302" font-weight="700">角点平面在中心的预测</text>
+  <text class="sans small" x="746" y="247">用四角拟合双线性模型，中心 (55,20) 重复三次。</text>
+  <text class="sans small" x="763" y="302" font-weight="700">四角模型在中心的预测</text>
   <rect x="760" y="314" width="250" height="62" rx="12" fill="#e0ecea" stroke="#b9d2cd" stroke-width="1.5"/>
   <text class="sans value" x="776" y="354" font-size="28" fill="#294e5a">59.5%</text>
   <text class="sans small" x="763" y="411" font-weight="700">中心三次重复的均值</text>
@@ -92,7 +92,7 @@
   <text class="sans" x="758" y="595" font-size="16" font-weight="800" fill="#24566f">七条记录能问到哪一步？</text>
   <text class="sans" x="758" y="618" font-size="14.4" fill="#254d61">✓ 可估计 β0、βT、βt、βT×t</text>
   <text class="sans" x="758" y="640" font-size="14.4" fill="#254d61">△ 只能估计 βTT + βtt = −9.5，尚不能分开</text>
-  <text class="sans" x="758" y="662" font-size="14.4" font-weight="750" fill="#9a4927">→ 补四个轴点，才可分别估计平方项并预测曲面</text>
+  <text class="sans" x="758" y="662" font-size="14.4" font-weight="750" fill="#9a4927">→ 补一个轴点可满秩，补四个能对称覆盖两轴</text>
 
-  <text class="sans foot" x="600" y="738" text-anchor="middle">交互看斜率是否改变；弯曲看中心是否偏离角点平面；轴点决定能否分开两个平方项。</text>
+  <text class="sans foot" x="600" y="738" text-anchor="middle">交互看斜率是否改变；弯曲看中心是否偏离四角模型；当 A² ≠ B² 时，补点能分开两个平方项。</text>
 </svg>

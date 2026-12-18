@@ -665,3 +665,14 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .extract-shell * { transition: none !important; }
 }
+
+.extract-surface { margin-top: 1rem; padding-top: .85rem; border-top: 1px solid #cbe1dd; }
+.extract-surface h5 { margin: 0; color: #123b54; font-size: 1.03rem; }
+.extract-surface p { margin: .45rem 0; color: #28566b; font-size: .86rem; line-height: 1.6; }
+.extract-surface canvas { display: block; width: 100%; max-width: 620px; height: auto; margin: .75rem auto; cursor: crosshair; }
+.extract-controls { display: flex; flex-wrap: wrap; gap: 1rem; }
+.extract-controls label { flex: 1 1 170px; color: #183246; font-weight: 650; font-size: .9rem; }
+.extract-controls output { color: #006a68; float: right; }
+.extract-controls input { display: block; width: 100%; margin: 0; height: 2rem; accent-color: #006a68; }
+.extract-controls input:focus-visible { outline: 3px solid #cd7731; outline-offset: 1px; }
+.extract-reading { display: block; padding: .6rem; background: #e2f2f1; color: #134f5a; font-size: .9rem; font-weight: 700; font-variant-numeric: tabular-nums; }

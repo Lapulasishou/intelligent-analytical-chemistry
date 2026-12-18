@@ -141,6 +141,14 @@ def constrained_maximum(beta):
     return max(candidates)
 
 
+def screen(beta, candidates, target):
+    """Return each prediction and the quickest feasible candidate, if any."""
+    rows = [(temp, time, prediction(beta, temp, time)) for temp, time in candidates]
+    best = min((row for row in rows if row[2] >= target),
+               key=lambda row: (row[1], row[0]), default=None)
+    return rows, best
+
+
 def main():
     data = read_data()
     initial = [r for r in data if r["stage"] == "initial"]
@@ -174,7 +182,7 @@ def main():
     corner_beta, corner_sse = least_squares(corners, [0, 1, 2, 3])
     print("rank of full quadratic columns on initial 7 runs:", full_initial_rank, "(six parameters)")
     print("beta0,betaT,betat,betaTt from corners:", [round(b, 6) for b in corner_beta], "SSE:", round(corner_sse, 8))
-    print("plane prediction at center:", prediction(corner_beta + [0, 0], 55, 20))
+    print("bilinear prediction at center:", prediction(corner_beta + [0, 0], 55, 20))
     print("identifiable beta_TT+beta_tt = corner mean - center mean:", corner_mean - center_mean,
           "; observed center gap is its negative:", center_mean - corner_mean)
 
@@ -182,7 +190,13 @@ def main():
     axial = [r for r in data if r["stage"] == "augment"]
     print("axial observed:", [(int(r["temperature"]), int(r["time"]), r["recovery"]) for r in axial])
     beta, sse = least_squares(data, [0, 1, 2, 3, 4, 5])
-    print("design rank:", rank([design_row(r["temperature"], r["time"]) for r in data]))
+    initial_rows = [design_row(r["temperature"], r["time"]) for r in initial]
+    print("rank with (40,20) alone added:", rank(initial_rows + [design_row(40, 20)]))
+    distinct = len({(r["temperature"], r["time"]) for r in data})
+    full_rank = rank([design_row(r["temperature"], r["time"]) for r in data])
+    print("runs, distinct conditions, design rank:", len(data), distinct, full_rank)
+    print("residual, pure error, lack-of-fit df:", len(data)-full_rank,
+          len(data)-distinct, distinct-full_rank)
     print("full coefficients:", dict(zip(TERMS, [round(b, 6) for b in beta])))
     print("residual sum of squares:", round(sse, 8))
     a, b, temp, time, response = stationary(beta)
@@ -193,10 +207,15 @@ def main():
 
     print("\n== 迁移：快速筛查目标 R>=65% ==")
     candidates = [(55, 15), (60, 16), (70, 10), (45, 30)]
-    for temp, time in candidates:
-        print((temp, time), "predicted =", round(prediction(beta, temp, time), 4),
-              "meets >=65:", prediction(beta, temp, time) >= 65)
-    print("Among listed candidates, (60,16) is the shortest-time meeting point; margin is only ~0.073 percentage point.")
+    target = 65
+    results, fastest = screen(beta, candidates, target)
+    for temp, time, value in results:
+        print((temp, time), "predicted =", round(value, 4), "meets target:", value >= target)
+    if fastest is None:
+        print("No listed condition meets the target.")
+        return
+    temp, time, value = fastest
+    print(f"Fastest listed candidate: ({temp},{time}); margin: {value-target:.3f} percentage points.")
     print("A confirmation must use independent samples; a fitted point prediction is not a method claim.")
 
 
