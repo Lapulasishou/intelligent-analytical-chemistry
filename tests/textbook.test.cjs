@@ -118,3 +118,40 @@ test('ch05 original extraction lab and knowledge SVG are wired into the textbook
  const css=fs.readFileSync(path.join(root,'assets/theme.css'),'utf8');assert.ok(css.includes('.extract-svg'));
  ['assets/graphs/ch05-extraction-ccd.svg','code/ch05_exercises/05_extraction_design.py','code/ch05_exercises/extraction_factorial.csv'].forEach(rel=>assert.ok(fs.existsSync(path.join(root,rel)),rel));
 });
+
+test('ch05 CSV and interactive observations agree on the 11 runs and 9 conditions',()=>{
+ const file=path.join(root,'code/ch05_exercises/extraction_factorial.csv');
+ const csv=fs.readFileSync(file,'utf8').trim().split(/\r?\n/).slice(1).map(line=>{
+   const [temperature,time,recovery,stage,role]=line.split(',');
+   return [+temperature,+time,+recovery,stage,role];
+ });
+ const roles={'角点':'corner','中心重复':'center','温度轴点':'axial','时间轴点':'axial'};
+ assert.deepEqual(extraction.OBSERVATIONS.map(o=>[o.temperature,o.time,o.recovery,o.stage,roles[o.role]]),csv);
+ assert.equal(csv.length,11);
+ assert.equal(new Set(csv.map(([T,t])=>T+','+t)).size,9);
+ const offline=fs.readFileSync(path.join(root,'code/ch05_exercises/extraction_lab.html'),'utf8');
+ assert.ok(offline.includes('../../assets/js/ch05-extraction-lab.js'));
+ assert.ok(offline.includes('window.IAC_CH05.render'));
+ assert.doesNotMatch(offline,/(?:src|href)=["']https?:/i);
+});
+
+test('ch05 selection uses the fitted recovery and handles stricter targets',()=>{
+ const beta=extraction.fitFull().beta;
+ assert.equal(extraction.fastest(beta,65).time,16);
+ assert.equal(extraction.fastest(beta,66).time,30);
+ assert.equal(extraction.fastest(beta,80),null);
+ const shifted=beta.slice(); shifted[0]-=1;
+ assert.equal(extraction.fastest(shifted,65).time,30);
+});
+
+test('ch05 contour captures both crossings at high temperature',()=>{
+ const beta=extraction.fitFull().beta;
+ const times=extraction.timesAtTarget(beta,67.5,65);
+ assert.equal(times.length,2);
+ assert.notEqual(times[0],times[1]);
+ times.forEach(t=>{
+   assert.ok(t>=10&&t<=30);
+   assert.ok(Math.abs(extraction.predict(beta,67.5,t)-65)<1e-9);
+ });
+ assert.deepEqual(extraction.timesAtTarget(beta,70,65),[]);
+});

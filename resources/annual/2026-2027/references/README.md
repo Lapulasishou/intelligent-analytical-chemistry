@@ -39,6 +39,11 @@
 2. Slautin, B. N.; Liu, Y.; Dec, J.; Shvartsman, V. V.; Lupascu, D. C.; Ziatdinov, M. A.; Kalinin, S. V. [Measurements with noise: Bayesian optimization for co-optimizing noise and property discovery in automated experiments](https://doi.org/10.1039/D4DD00391H). *Digital Discovery* **4**, 1066–1074 (2025). [OpenAlex 记录](https://api.openalex.org/works/https://doi.org/10.1039/D4DD00391H)；开放获取预印本：[arXiv:2410.02717](https://arxiv.org/abs/2410.02717)。
    - 用途：5.6 与 5.8 年度前沿卡。把测量时长作为额外输入，同时优化目标性质与测量噪声/时长；总结了两类采集策略，并用模拟与真实 PFM 实验验证。证据来自材料显微实验，不能直接外推到水样萃取或拉曼定量。
 
+3. Llompart, M.; Lourido, M.; Landín, P.; García-Jares, C.; Cela, R. [Optimization of a derivatization–solid-phase microextraction method for the analysis of thirty phenolic pollutants in water samples](https://doi.org/10.1016/S0021-9673(02)00646-5). *Journal of Chromatography A* **963**, 137–148 (2002).
+   - 研究采用原位乙酰化、顶空固相微萃取与 GC–MS，用实验设计考察温度、纤维类型和样品体积等因素。检测方式和衍生化条件与本例不同。
+4. Egas, P. M. A. [Desenvolvimento, validação e aplicação de um método para análise de fenóis em água por SPME-GC-FID](https://doi.org/10.11606/D.75.2005.tde-27112025-120330). Universidade de São Paulo, 2005. 硕士学位论文。
+   - 水样酚类 SPME–GC–FID 方法开发实例，可用于讨论纤维、盐浓度及萃取条件的控制。两项研究均不提供本练习的模拟读数。
+
 <a id="ch06"></a>
 ## 第6章 分子表征与结构—性质关系
 
